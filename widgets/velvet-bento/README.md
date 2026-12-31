@@ -1,6 +1,14 @@
 # Velvet Bento
 
-Glass desktop dashboard widget for Wayland compositors (`niri`, `Hyprland`, `Sway`, etc.) with bilingual **English (`en`) / Bahasa Indonesia (`id`)** support.
+Glass desktop dashboard widget with **English (`en`) / Bahasa Indonesia (`id`)** support.
+
+## OS Downloads ([Releases](https://github.com/LathifNurHidayat/wayland-widgets/releases))
+
+| OS / Desktop | Package | Source |
+| --- | --- | --- |
+| **Windows 10/11** | `velvet-bento-windows-x86_64.exe` | [`platforms/qt/velvet_bento_qt.py`](../../platforms/qt/velvet_bento_qt.py) |
+| **Linux X11 / GNOME / KDE** | `velvet-bento-linux-qt-x86_64.tar.gz` | [`platforms/qt/velvet_bento_qt.py`](../../platforms/qt/velvet_bento_qt.py) |
+| **Linux Wayland** (`niri`, `Hyprland`, `Sway`) | `velvet-bento-wayland.tar.gz` | [`widgets/velvet-bento/`](.) |
 
 ## Contents
 

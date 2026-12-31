@@ -7,17 +7,27 @@
 [![Latest Release](https://img.shields.io/github/v/release/LathifNurHidayat/wayland-widgets?label=Release)](https://github.com/LathifNurHidayat/wayland-widgets/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-c4b5fd.svg)](LICENSE)
 
-Lightweight, portable desktop widgets for **Linux Wayland** (`niri`, `Hyprland`, `Sway`, `River`, `Labwc`, `Wayfire`), **Linux X11 / GNOME / KDE / XFCE**, and **Windows 10/11** — zero Electron, zero heavy browser runtimes.
+Lightweight, portable desktop widgets with dedicated **Windows 10/11**, **Linux X11 / GNOME / KDE / XFCE**, and **Linux Wayland** builds for **every widget** — zero Electron, zero heavy browser runtimes.
 
 ---
 
-## Widgets
+## Widgets & Per-OS Downloads
 
-| Widget | Description | Platforms |
-| --- | --- | --- |
-| [`velvet-bento`](widgets/velvet-bento/) | Compact glass dashboard: **Hero Clock & live weather**, **4 Cairo ring gauges** (`CPU`/`RAM`/`DISK`/`BAT`), **Mini Calendar**, **Now Playing (MPRIS)**, and an animated **`Clawd` mini-terminal** (`WALK` / `THINK` / `WAVE` / `SLEEP`) with real `fastfetch`-style sysinfo. **EN / ID**. | Linux Wayland (`wlr-layer-shell`) |
-| [`antigravity-terminal`](widgets/antigravity-terminal/) | Standalone single-card mini-terminal with a living **Zero-G Antigravity character** (`FLOAT` / `THINK` / `BOOST` / `DRIFT`), orbiting mini-agent orbs, real sysinfo, and live `agy --version` detection. **EN / ID**. | Wayland, Windows 10/11, Linux X11/GNOME |
-| [`claude-terminal`](widgets/claude-terminal/) | Standalone single-card mini-terminal with the pixel-art **`Clawd`** mascot (`WALK` / `THINK` / `WAVE` / `SLEEP`), real sysinfo, live `claude --version` detection, header drag, and lock toggle. **EN / ID**. | Wayland, Windows 10/11, Linux X11/GNOME |
+Each widget ships with its own separate package for every supported OS on the [**Releases**](https://github.com/LathifNurHidayat/wayland-widgets/releases) page (plus `SHA256SUMS.txt`):
+
+| Widget | Windows 10/11 (`.exe`) | Linux X11 / GNOME / KDE (`tar.gz`) | Linux Wayland (`tar.gz`) |
+| --- | --- | --- | --- |
+| [**`velvet-bento`**](widgets/velvet-bento/) | `velvet-bento-windows-x86_64.exe` | `velvet-bento-linux-qt-x86_64.tar.gz` | `velvet-bento-wayland.tar.gz` |
+| [**`antigravity-terminal`**](widgets/antigravity-terminal/) | `antigravity-terminal-windows-x86_64.exe` | `antigravity-terminal-linux-qt-x86_64.tar.gz` | `antigravity-terminal-wayland.tar.gz` |
+| [**`claude-terminal`**](widgets/claude-terminal/) | `claude-terminal-windows-x86_64.exe` | `claude-terminal-linux-qt-x86_64.tar.gz` | `claude-terminal-wayland.tar.gz` |
+
+> **macOS:** Not officially supported/tested yet.
+
+### Overview
+
+- **`velvet-bento`** — Compact glass dashboard: **Hero Clock & live weather**, **4 ring gauges** (`CPU`/`RAM`/`DISK`/`BAT`), **Mini Calendar**, **Now Playing** (`playerctl` on Linux; idle notice on Windows), and an animated **`Clawd` mini-terminal**. Supports **EN / ID**.
+- **`antigravity-terminal`** — Standalone single-card mini-terminal with a living **Zero-G Antigravity character** (`FLOAT` / `THINK` / `BOOST` / `DRIFT`), orbiting mini-agent orbs, real sysinfo, and live `agy --version` detection. Supports **EN / ID**.
+- **`claude-terminal`** — Standalone single-card mini-terminal with the pixel-art **`Clawd`** mascot (`WALK` / `THINK` / `WAVE` / `SLEEP`), real sysinfo, live `claude --version` detection, header drag, and lock toggle. Supports **EN / ID**.
 
 ### Velvet Bento — Live Preview
 
@@ -41,21 +51,12 @@ Lightweight, portable desktop widgets for **Linux Wayland** (`niri`, `Hyprland`,
 
 ---
 
-## Which Version Should I Use?
-
-| Your Device / Desktop | Recommended Edition | Download / Folder |
-| --- | --- | --- |
-| **Linux Wayland** (`niri`, `Hyprland`, `Sway`, `River`, `Labwc`, `Wayfire`) | Native **GTK3 + GtkLayerShell + PyCairo** *(lightest)* | Clone repo or [`wayland-source` tarball](https://github.com/LathifNurHidayat/wayland-widgets/releases) → `widgets/*` |
-| **Windows 10 / 11** | Standalone **`.exe`** *(no Python required)* or **PySide6** source | [`antigravity-terminal.exe` / `claude-terminal.exe`](https://github.com/LathifNurHidayat/wayland-widgets/releases) or `platforms/qt/` |
-| **Linux X11 / GNOME / KDE / XFCE / Cinnamon / Linux Mint** | Standalone **Linux Qt binary** or **PySide6** source | [`wayland-widgets-linux-qt-x86_64.tar.gz`](https://github.com/LathifNurHidayat/wayland-widgets/releases) or `platforms/qt/` |
-| **macOS** | Not officially supported/tested yet | — |
-
----
-
 ## Installation Guides (By Device)
 
 <details open>
 <summary><b>1. Linux Wayland — niri, Hyprland, Sway, River, Labwc, Wayfire</b></summary>
+
+Native **GTK3 + GtkLayerShell + PyCairo** edition (lightest & best integrated).
 
 #### Step 1 — Install system dependencies
 
@@ -66,40 +67,41 @@ Lightweight, portable desktop widgets for **Linux Wayland** (`niri`, `Hyprland`,
 | **Ubuntu / Debian / Pop!_OS** | `sudo apt install python3-gi gir1.2-gtk-3.0 gir1.2-gtklayershell-0.1 python3-cairo playerctl` |
 | **openSUSE** | `sudo zypper install python3-gobject-Gdk typelib-1_0-Gtk-3_0 typelib-1_0-GtkLayerShell-0_1 python3-cairo playerctl` |
 
-*(Optional: `playerctl` is used by Velvet Bento's MPRIS media card; `nmcli` from NetworkManager shows your WiFi SSID.)*
+*(Optional: `playerctl` powers Velvet Bento's MPRIS media card; `nmcli` from NetworkManager shows your WiFi SSID.)*
 
-#### Step 2 — Download & run
+#### Step 2 — Download one widget package (or clone the repo)
 
+**From Releases (single widget):**
+```bash
+tar -xzf claude-terminal-wayland.tar.gz
+cd claude-terminal-wayland
+./widgets/claude-terminal/run.sh
+```
+
+**Or from Git (all widgets):**
 ```bash
 git clone https://github.com/LathifNurHidayat/wayland-widgets.git
 cd wayland-widgets
 
-# Run Velvet Bento (auto-detects libgtk-layer-shell.so.0 across distros)
 ./widgets/velvet-bento/run.sh
-
-# Or run standalone terminal widgets
 ./widgets/antigravity-terminal/run.sh
 ./widgets/claude-terminal/run.sh
 
-# Preview with anonymized demo data or override language
+# Demo data / language override
 ./widgets/velvet-bento/run.sh --demo --lang en
 ./widgets/claude-terminal/run.sh --demo --lang id
 ```
 
 #### Step 3 — Customize config (optional)
 
-Copy the example config for the widget you use:
-
 ```bash
 mkdir -p ~/.config/velvet-bento
 cp widgets/velvet-bento/config.example.json ~/.config/velvet-bento/config.json
 
-# Same pattern for standalone widgets:
+# Same pattern for:
 # ~/.config/antigravity-terminal/config.json
 # ~/.config/claude-terminal/config.json
 ```
-
-See each widget's README for all keys: [`velvet-bento`](widgets/velvet-bento/README.md), [`antigravity-terminal`](widgets/antigravity-terminal/README.md), [`claude-terminal`](widgets/claude-terminal/README.md).
 
 #### Step 4 — Autostart & toggle shortcut
 
@@ -132,10 +134,13 @@ bindsym $mod+Shift+h exec /path/to/wayland-widgets/widgets/velvet-bento/toggle.s
 
 #### Option A — Easiest: Prebuilt `.exe` (No Python Needed)
 1. Open the [**Releases**](https://github.com/LathifNurHidayat/wayland-widgets/releases) page.
-2. Download `antigravity-terminal.exe` and/or `claude-terminal.exe` (and verify with `SHA256SUMS.txt` if desired).
+2. Download whichever widget you want:
+   - `velvet-bento-windows-x86_64.exe`
+   - `antigravity-terminal-windows-x86_64.exe`
+   - `claude-terminal-windows-x86_64.exe`
 3. Double-click the `.exe` to launch.
 
-> **SmartScreen Notice:** Because the `.exe` is built automatically via GitHub Actions without a paid code-signing certificate, Windows may show *"Windows protected your PC"*. Click **More info → Run anyway** if you downloaded it directly from this repository's Releases page.
+> **SmartScreen Notice:** Because the `.exe` files are built automatically via GitHub Actions without a paid code-signing certificate, Windows may show *"Windows protected your PC"*. Click **More info → Run anyway** if downloaded directly from this repository's Releases page.
 
 #### Option B — Run from Python Source
 1. Install **Python 3.10+** from [python.org](https://www.python.org/downloads/) (check *Add Python to PATH*).
@@ -145,32 +150,36 @@ bindsym $mod+Shift+h exec /path/to/wayland-widgets/widgets/velvet-bento/toggle.s
    cd wayland-widgets
    pip install -r platforms/qt/requirements.txt
 
+   python platforms\qt\velvet_bento_qt.py
+   # or
    python platforms\qt\antigravity_qt.py
    # or
    python platforms\qt\claude_qt.py
    ```
 
-#### Option C — Build `.exe` Yourself Locally
+#### Option C — Build All 3 `.exe` Files Locally
 ```bat
 cd platforms\qt
 build_windows.bat
 ```
-Output files will appear at `platforms\qt\dist\antigravity-terminal.exe` and `platforms\qt\dist\claude-terminal.exe`.
+Output files appear in `platforms\qt\dist\*-windows-x86_64.exe`.
 
 #### Autostart on Windows Login
 1. Press `Win + R`, type `shell:startup`, and press **Enter**.
-2. Create a shortcut to `antigravity-terminal.exe` or `claude-terminal.exe` inside that Startup folder.
+2. Place a shortcut to your chosen `.exe` inside that Startup folder.
 
 #### Configuration & Language (`en` / `id`)
-Config files are saved automatically at:
+Saved automatically at:
+- `%APPDATA%\velvet-bento\config.json`
 - `%APPDATA%\antigravity-terminal\config.json`
 - `%APPDATA%\claude-terminal\config.json`
 
-Example to switch to Bahasa Indonesia and adjust opacity:
+Example (`velvet-bento` in Indonesian, hiding the idle media card on Windows):
 ```json
 {
   "language": "id",
   "opacity": 0.56,
+  "show_media": false,
   "locked": false
 }
 ```
@@ -180,21 +189,21 @@ Example to switch to Bahasa Indonesia and adjust opacity:
 <details>
 <summary><b>3. Linux X11 / GNOME / KDE / XFCE / Cinnamon / Linux Mint</b></summary>
 
-GNOME (Mutter) and pure X11 sessions do not implement `wlr-layer-shell`, so use the **PySide6 Qt edition** instead.
+GNOME (Mutter) and pure X11 sessions do not implement `wlr-layer-shell`, so use each widget's **Qt (`PySide6`) edition**.
 
-#### Option A — Prebuilt Standalone Binary
-1. Download `wayland-widgets-linux-qt-x86_64.tar.gz` from [**Releases**](https://github.com/LathifNurHidayat/wayland-widgets/releases).
-2. Extract and run:
+#### Option A — Prebuilt Standalone Package (Per Widget)
+1. Download the package for the widget you want from [**Releases**](https://github.com/LathifNurHidayat/wayland-widgets/releases):
+   - `velvet-bento-linux-qt-x86_64.tar.gz`
+   - `antigravity-terminal-linux-qt-x86_64.tar.gz`
+   - `claude-terminal-linux-qt-x86_64.tar.gz`
+2. Extract and run (example for `claude-terminal`):
    ```bash
-   tar -xzf wayland-widgets-linux-qt-x86_64.tar.gz
-   cd wayland-widgets-linux-qt-x86_64
-   chmod +x antigravity-terminal claude-terminal
-
+   tar -xzf claude-terminal-linux-qt-x86_64.tar.gz
+   cd claude-terminal-linux-qt-x86_64
+   chmod +x claude-terminal
    ./claude-terminal
-   # or
-   ./antigravity-terminal
    ```
-   *(On minimal Ubuntu 24.04+ / Debian systems, if Qt complains about missing xcb-cursor, install `sudo apt install libxcb-cursor0`.)*
+   *(On minimal Ubuntu 24.04+ / Debian systems, if Qt reports a missing `xcb-cursor` library, install `sudo apt install libxcb-cursor0`.)*
 
 #### Option B — Run from Source (`venv`)
 ```bash
@@ -204,13 +213,12 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r platforms/qt/requirements.txt
 
-python platforms/qt/claude_qt.py
-# or
-python platforms/qt/antigravity_qt.py
+python platforms/qt/velvet_bento_qt.py
+# or antigravity_qt.py / claude_qt.py
 ```
 
 #### Autostart (`.desktop` file)
-Create `~/.config/autostart/claude-terminal.desktop`:
+Create `~/.config/autostart/<widget>.desktop`:
 ```ini
 [Desktop Entry]
 Type=Application
@@ -242,37 +250,24 @@ Terminal=false
 | Problem | Solution |
 | --- | --- |
 | **Windows shows "Windows protected your PC"** | Unsigned PyInstaller `.exe`. Click **More info → Run anyway** (only if downloaded from this repo's Releases). |
-| **Linux Wayland: `GtkLayerShell` / `libgtk-layer-shell.so.0` error** | Make sure the `gtk-layer-shell` package for your distro is installed, and launch via `./widgets/<name>/run.sh` (it auto-preloads the shared library). |
-| **Widget doesn't stay on desktop in GNOME / X11** | GNOME/Mutter and X11 don't support `wlr-layer-shell`. Use the **Qt edition** (`platforms/qt/` or `linux-qt-x86_64.tar.gz`). |
+| **Linux Wayland: `GtkLayerShell` / `libgtk-layer-shell.so.0` error** | Install `gtk-layer-shell` for your distro and launch via `./widgets/<name>/run.sh`. |
+| **Widget doesn't stay on desktop in GNOME / X11** | GNOME/Mutter and X11 don't support `wlr-layer-shell`. Use the widget's **`linux-qt-x86_64.tar.gz`** edition. |
 | **Qt binary fails on Ubuntu 24.04+ with `xcb` error** | Run `sudo apt install libxcb-cursor0` and try again. |
-| **`agy` / `claude` shows `Not installed`** | The widget checks `agy --version` / `claude --version` in your `PATH`. Make sure the CLI binary is available in your system/login `PATH`. |
-| **Widget moved off-screen after disconnecting a monitor** | Open the widget's `config.json` and reset `x`/`y` (Qt) or `margin_top`/`margin_left` (Wayland), or delete the file to restore defaults. |
+| **`velvet-bento` Media card says `No player` on Windows** | `playerctl` is Linux-only. Set `"show_media": false` in `%APPDATA%\velvet-bento\config.json` to hide that card. |
+| **`agy` / `claude` shows `Not installed`** | The widget checks `agy --version` / `claude --version` in your `PATH`. |
+| **Widget moved off-screen after disconnecting a monitor** | Reset `x`/`y` (Qt) or `margin_top`/`margin_left` (Wayland) in `config.json`, or delete the file to restore defaults. |
 
 ---
 
 ## Build & Release (GitHub Actions)
 
-This repository includes two workflows:
-- [`.github/workflows/ci.yml`](.github/workflows/ci.yml) — runs automatically on pushes/PRs to `main` (checks Python syntax, JSON configs, shell scripts, and workflow YAML).
-- [`.github/workflows/build-release.yml`](.github/workflows/build-release.yml) — builds:
-  - `windows-widgets-exe` (`antigravity-terminal.exe` & `claude-terminal.exe`)
-  - `linux-qt-widgets` (`wayland-widgets-linux-qt-x86_64.tar.gz`)
-  - `wayland-source` (`wayland-widgets-wayland-source.tar.gz`)
+- [`.github/workflows/ci.yml`](.github/workflows/ci.yml) — validates Python syntax, JSON configs, shell scripts, and workflow YAML on push/PR.
+- [`.github/workflows/build-release.yml`](.github/workflows/build-release.yml) — matrix-builds **all 9 per-widget OS packages** (3 widgets × Windows `.exe`, Linux Qt `tar.gz`, Wayland `tar.gz`), generates `SHA256SUMS.txt`, and publishes automatically on tag `v*`:
 
-**Trigger a test build manually:** `GitHub → Actions → Build & Release → Run workflow`.
-
-**Publish a new GitHub Release automatically:**
 ```bash
 git tag v1.0.0
 git push origin v1.0.0
 ```
-GitHub Actions will build all Windows & Linux packages, generate `SHA256SUMS.txt`, and publish them to the **Releases** page automatically.
-
----
-
-## Adding Your Own Widget
-
-Drop any new widget into `widgets/<your-widget>/` with its own `widget.py`, `run.sh`, `config.example.json`, and `README.md` so the repository stays clean and modular.
 
 ## License
 

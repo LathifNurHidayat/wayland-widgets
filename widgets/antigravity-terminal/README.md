@@ -1,6 +1,14 @@
 # Antigravity Terminal
 
-Standalone mini-terminal widget for Wayland compositors (`niri`, `Hyprland`, `Sway`, etc.) featuring a living **Zero-G Antigravity character** drawn cleanly with **PyCairo**, plus real system info and `agy` CLI version detection.
+Standalone mini-terminal widget featuring a living **Zero-G Antigravity character** plus real system info and `agy` CLI version detection.
+
+## OS Downloads ([Releases](https://github.com/LathifNurHidayat/wayland-widgets/releases))
+
+| OS / Desktop | Package | Source |
+| --- | --- | --- |
+| **Windows 10/11** | `antigravity-terminal-windows-x86_64.exe` | [`platforms/qt/antigravity_qt.py`](../../platforms/qt/antigravity_qt.py) |
+| **Linux X11 / GNOME / KDE** | `antigravity-terminal-linux-qt-x86_64.tar.gz` | [`platforms/qt/antigravity_qt.py`](../../platforms/qt/antigravity_qt.py) |
+| **Linux Wayland** (`niri`, `Hyprland`, `Sway`) | `antigravity-terminal-wayland.tar.gz` | [`widgets/antigravity-terminal/`](.) |
 
 <p align="center">
   <img src="../../assets/antigravity-terminal-demo.gif" alt="Antigravity Terminal animated demo" width="560" />

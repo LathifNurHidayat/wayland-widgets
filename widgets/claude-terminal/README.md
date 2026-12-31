@@ -1,6 +1,14 @@
 # Claude Terminal
 
-Standalone mini-terminal widget for Wayland compositors (`niri`, `Hyprland`, `Sway`, etc.) featuring the animated pixel-art **Clawd** mascot, real system info, `claude` CLI version detection, **header drag-to-move**, and a **padlock lock/unlock toggle**.
+Standalone mini-terminal widget featuring the animated pixel-art **Clawd** mascot, real system info, `claude` CLI version detection, **header drag-to-move**, and a **padlock lock/unlock toggle**.
+
+## OS Downloads ([Releases](https://github.com/LathifNurHidayat/wayland-widgets/releases))
+
+| OS / Desktop | Package | Source |
+| --- | --- | --- |
+| **Windows 10/11** | `claude-terminal-windows-x86_64.exe` | [`platforms/qt/claude_qt.py`](../../platforms/qt/claude_qt.py) |
+| **Linux X11 / GNOME / KDE** | `claude-terminal-linux-qt-x86_64.tar.gz` | [`platforms/qt/claude_qt.py`](../../platforms/qt/claude_qt.py) |
+| **Linux Wayland** (`niri`, `Hyprland`, `Sway`) | `claude-terminal-wayland.tar.gz` | [`widgets/claude-terminal/`](.) |
 
 <p align="center">
   <img src="../../assets/claude-terminal-demo.gif" alt="Claude Terminal animated demo" width="560" />

@@ -1,23 +1,29 @@
 # Cross-Platform Edition (`PySide6`) — Windows 10/11 & Linux X11 / GNOME
 
-Runs **Antigravity Terminal** and **Claude Terminal** natively on **Windows 10/11** and **Linux X11 / GNOME / KDE / XFCE** with:
+Runs **all 3 widgets** natively on **Windows 10/11** and **Linux X11 / GNOME / KDE / XFCE** with:
 - Frameless translucent glass window (`WindowStaysOnBottomHint`).
 - **Free cursor dragging** from the header bar + **padlock lock/unlock** button (position & lock state saved automatically to `config.json`).
-- Real system info + live `agy` / `claude` CLI version detection.
+- Real system info via `psutil` + `shared.sysinfo`.
 
-> For full device-by-device setup guides, see the main [English README](../../README.md) or [Panduan Bahasa Indonesia](../../README.id.md).
+> For full device-by-device setup guides, see [README.md](../../README.md) or [README.id.md](../../README.id.md).
 
-## Download Prebuilt Binaries
+## Per-Widget Release Packages
 
-Open the repository's **Releases** page or trigger **GitHub Actions** ([`build-release.yml`](../../.github/workflows/build-release.yml)) → `Actions` → `Build & Release`:
-- **`windows-widgets-exe`**: `antigravity-terminal.exe` & `claude-terminal.exe` (Windows 10/11)
-- **`linux-qt-widgets`**: `wayland-widgets-linux-qt-x86_64.tar.gz` (Linux X11 / GNOME / KDE / XFCE)
-- **`wayland-source`**: `wayland-widgets-wayland-source.tar.gz` (GTK3 + GtkLayerShell source bundle)
+Built automatically by [`.github/workflows/build-release.yml`](../../.github/workflows/build-release.yml):
+
+| Widget | Windows 10/11 (`.exe`) | Linux X11 / GNOME (`tar.gz`) | Linux Wayland (`tar.gz`) |
+| --- | --- | --- | --- |
+| `velvet-bento` | `velvet-bento-windows-x86_64.exe` | `velvet-bento-linux-qt-x86_64.tar.gz` | `velvet-bento-wayland.tar.gz` |
+| `antigravity-terminal` | `antigravity-terminal-windows-x86_64.exe` | `antigravity-terminal-linux-qt-x86_64.tar.gz` | `antigravity-terminal-wayland.tar.gz` |
+| `claude-terminal` | `claude-terminal-windows-x86_64.exe` | `claude-terminal-linux-qt-x86_64.tar.gz` | `claude-terminal-wayland.tar.gz` |
 
 ## Run from Source
 
 ```bash
 pip install -r platforms/qt/requirements.txt
+
+# Velvet Bento
+python platforms/qt/velvet_bento_qt.py
 
 # Antigravity Terminal
 python platforms/qt/antigravity_qt.py
@@ -26,20 +32,18 @@ python platforms/qt/antigravity_qt.py
 python platforms/qt/claude_qt.py
 
 # Demo mode & language override
-python platforms/qt/claude_qt.py --demo --lang id
-python platforms/qt/antigravity_qt.py --demo --lang en
+python platforms/qt/velvet_bento_qt.py --demo --lang id
 ```
 
 ## Config Locations
 
-- **Windows:** `%APPDATA%\antigravity-terminal\config.json` & `%APPDATA%\claude-terminal\config.json`
-- **Linux:** `~/.config/antigravity-terminal/config.json` & `~/.config/claude-terminal/config.json`
+- **Windows:** `%APPDATA%\<widget>\config.json`
+- **Linux:** `~/.config/<widget>/config.json`
 
-## Build Standalone Windows `.exe` Locally
+## Build All 3 Windows `.exe` Files Locally
 
-On Windows:
 ```bat
 cd platforms\qt
 build_windows.bat
 ```
-Output files will be created at `dist\antigravity-terminal.exe` and `dist\claude-terminal.exe`.
+Output files: `dist\velvet-bento-windows-x86_64.exe`, `dist\antigravity-terminal-windows-x86_64.exe`, `dist\claude-terminal-windows-x86_64.exe`.

@@ -11,8 +11,18 @@ permissions:
 
 jobs:
   build-windows:
-    name: Build Windows (.exe)
+    name: Windows · ${{ matrix.widget }}
     runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - widget: velvet-bento
+            entry: platforms/qt/velvet_bento_qt.py
+          - widget: antigravity-terminal
+            entry: platforms/qt/antigravity_qt.py
+          - widget: claude-terminal
+            entry: platforms/qt/claude_qt.py
     steps:
       - uses: actions/checkout@v4
 
@@ -23,31 +33,32 @@ jobs:
       - name: Install dependencies
         run: pip install -r platforms/qt/requirements.txt pyinstaller
 
-      - name: Build antigravity-terminal.exe
+      - name: Build ${{ matrix.widget }}-windows-x86_64.exe
         run: >
           pyinstaller --noconsole --onefile
-          --name antigravity-terminal
+          --name ${{ matrix.widget }}-windows-x86_64
           --paths .
-          platforms/qt/antigravity_qt.py
+          ${{ matrix.entry }}
 
-      - name: Build claude-terminal.exe
-        run: >
-          pyinstaller --noconsole --onefile
-          --name claude-terminal
-          --paths .
-          platforms/qt/claude_qt.py
-
-      - name: Upload Windows artifacts
+      - name: Upload Windows artifact
         uses: actions/upload-artifact@v4
         with:
-          name: windows-widgets-exe
-          path: |
-            dist/antigravity-terminal.exe
-            dist/claude-terminal.exe
+          name: ${{ matrix.widget }}-windows-x86_64
+          path: dist/${{ matrix.widget }}-windows-x86_64.exe
 
   build-linux-qt:
-    name: Build Linux X11/GNOME (tar.gz)
+    name: Linux Qt · ${{ matrix.widget }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - widget: velvet-bento
+            entry: platforms/qt/velvet_bento_qt.py
+          - widget: antigravity-terminal
+            entry: platforms/qt/antigravity_qt.py
+          - widget: claude-terminal
+            entry: platforms/qt/claude_qt.py
     steps:
       - uses: actions/checkout@v4
 
@@ -58,53 +69,53 @@ jobs:
       - name: Install dependencies
         run: pip install -r platforms/qt/requirements.txt pyinstaller
 
-      - name: Build antigravity-terminal (Linux Qt)
+      - name: Build ${{ matrix.widget }} (Linux Qt)
         run: >
           pyinstaller --onefile
-          --name antigravity-terminal
+          --name ${{ matrix.widget }}
           --paths .
-          platforms/qt/antigravity_qt.py
+          ${{ matrix.entry }}
 
-      - name: Build claude-terminal (Linux Qt)
-        run: >
-          pyinstaller --onefile
-          --name claude-terminal
-          --paths .
-          platforms/qt/claude_qt.py
-
-      - name: Package Linux Qt tarball
+      - name: Package ${{ matrix.widget }}-linux-qt-x86_64.tar.gz
         run: |
-          mkdir -p pkg/wayland-widgets-linux-qt-x86_64
-          cp dist/antigravity-terminal dist/claude-terminal pkg/wayland-widgets-linux-qt-x86_64/
-          chmod +x pkg/wayland-widgets-linux-qt-x86_64/antigravity-terminal pkg/wayland-widgets-linux-qt-x86_64/claude-terminal
-          cp platforms/qt/README.md LICENSE pkg/wayland-widgets-linux-qt-x86_64/
-          mkdir -p out
-          tar -C pkg -czf out/wayland-widgets-linux-qt-x86_64.tar.gz wayland-widgets-linux-qt-x86_64
+          PKG="${{ matrix.widget }}-linux-qt-x86_64"
+          mkdir -p "pkg/$PKG" out
+          cp "dist/${{ matrix.widget }}" "pkg/$PKG/"
+          chmod +x "pkg/$PKG/${{ matrix.widget }}"
+          cp platforms/qt/README.md LICENSE "pkg/$PKG/"
+          tar -C pkg -czf "out/$PKG.tar.gz" "$PKG"
 
       - name: Upload Linux Qt artifact
         uses: actions/upload-artifact@v4
         with:
-          name: linux-qt-widgets
-          path: out/wayland-widgets-linux-qt-x86_64.tar.gz
+          name: ${{ matrix.widget }}-linux-qt-x86_64
+          path: out/${{ matrix.widget }}-linux-qt-x86_64.tar.gz
 
   package-wayland:
-    name: Package Wayland Source (tar.gz)
+    name: Wayland · ${{ matrix.widget }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        widget: [velvet-bento, antigravity-terminal, claude-terminal]
     steps:
       - uses: actions/checkout@v4
 
-      - name: Create Wayland source tarball
+      - name: Package ${{ matrix.widget }}-wayland.tar.gz
         run: |
-          mkdir -p pkg/wayland-widgets-wayland out
-          cp -r widgets shared LICENSE README.md README.id.md pkg/wayland-widgets-wayland/
-          find pkg/wayland-widgets-wayland -type d -name "__pycache__" -exec rm -rf {} +
-          tar -C pkg -czf out/wayland-widgets-wayland-source.tar.gz wayland-widgets-wayland
+          PKG="${{ matrix.widget }}-wayland"
+          mkdir -p "pkg/$PKG/widgets" out
+          cp -r "widgets/${{ matrix.widget }}" "pkg/$PKG/widgets/"
+          cp -r shared "pkg/$PKG/"
+          cp LICENSE README.md README.id.md "pkg/$PKG/"
+          find "pkg/$PKG" -type d -name "__pycache__" -exec rm -rf {} +
+          tar -C pkg -czf "out/$PKG.tar.gz" "$PKG"
 
-      - name: Upload Wayland source artifact
+      - name: Upload Wayland artifact
         uses: actions/upload-artifact@v4
         with:
-          name: wayland-source
-          path: out/wayland-widgets-wayland-source.tar.gz
+          name: ${{ matrix.widget }}-wayland
+          path: out/${{ matrix.widget }}-wayland.tar.gz
 
   release:
     name: Publish GitHub Release
@@ -112,7 +123,7 @@ jobs:
     needs: [build-windows, build-linux-qt, package-wayland]
     if: startsWith(github.ref, 'refs/tags/v')
     steps:
-      - name: Download all build artifacts
+      - name: Download all 9 per-widget OS artifacts
         uses: actions/download-artifact@v4
         with:
           path: release-assets
@@ -121,6 +132,7 @@ jobs:
       - name: Generate SHA256 checksums
         run: |
           cd release-assets
+          ls -lh
           sha256sum * > SHA256SUMS.txt
           cat SHA256SUMS.txt
 
