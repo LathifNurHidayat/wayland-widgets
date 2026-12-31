@@ -77,6 +77,11 @@ Lihat [`widgets/velvet-bento/README.md`](widgets/velvet-bento/README.md) untuk d
 
 ---
 
+## Dukungan Lintas Platform (Windows 10/11 & Linux X11 / GNOME)
+
+- **Linux Wayland (`niri`, `Hyprland`, `Sway`, dll.):** Gunakan `widgets/*` (GTK3 + GtkLayerShell). Geser posisi widget langsung dari **header bar** — klik ikon gembok kecil untuk mengunci/membuka. Koordinat tersimpan otomatis ke `config.json`.
+- **Windows 10/11 & Linux X11 / GNOME:** Gunakan [`platforms/qt/`](platforms/qt/) (edisi `PySide6`) dengan drag cursor native, tombol gembok, dan workflow **GitHub Actions** (`.github/workflows/build-windows.yml`) untuk build `antigravity-terminal.exe` otomatis.
+
 ## Menambah Widget Baru
 
 Tambahkan kreasi widget barumu di folder `widgets/<nama-widget>/` dengan `widget.py`, `run.sh`, dan `README.md` masing-masing agar repositori tetap rapi.

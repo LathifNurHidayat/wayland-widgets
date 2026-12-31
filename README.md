@@ -77,6 +77,11 @@ See [`widgets/velvet-bento/README.md`](widgets/velvet-bento/README.md) for all o
 
 ---
 
+## Cross-Platform Support (Windows 10/11 & Linux X11 / GNOME)
+
+- **Linux Wayland (`niri`, `Hyprland`, `Sway`, etc.):** Use `widgets/*` (GTK3 + GtkLayerShell). Drag any widget's **header bar** to reposition it — click the small padlock icon to lock/unlock. Coordinates save automatically to `config.json`.
+- **Windows 10/11 & Linux X11 / GNOME:** Use [`platforms/qt/`](platforms/qt/) (`PySide6` edition) with native cursor dragging, lock toggle, and a **GitHub Actions** workflow (`.github/workflows/build-windows.yml`) that builds a standalone `antigravity-terminal.exe`.
+
 ## Adding Your Own Widget
 
 Drop any new widget into `widgets/<your-widget>/` with its own `widget.py`, `run.sh`, and `README.md` so the repository stays clean and modular.
