@@ -1,0 +1,17 @@
+{
+  "language": "en",
+  "greeting_name": "Developer",
+  "anchor": "top-left",
+  "margin_top": 72,
+  "margin_left": 42,
+  "margin_right": 42,
+  "margin_bottom": 42,
+  "width": 648,
+  "opacity": 0.42,
+  "weather_city": "",
+  "clawd_fps_ms": 220,
+  "show_weather": true,
+  "show_calendar": true,
+  "show_media": true,
+  "show_clawd": true
+}
