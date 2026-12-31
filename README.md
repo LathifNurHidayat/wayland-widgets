@@ -21,6 +21,7 @@ Each widget ships with its own separate package for every supported OS on the [*
 | [**`antigravity-terminal`**](widgets/antigravity-terminal/) | `antigravity-terminal-windows-x86_64.exe` | `antigravity-terminal-linux-qt-x86_64.tar.gz` | `antigravity-terminal-wayland.tar.gz` |
 | [**`claude-terminal`**](widgets/claude-terminal/) | `claude-terminal-windows-x86_64.exe` | `claude-terminal-linux-qt-x86_64.tar.gz` | `claude-terminal-wayland.tar.gz` |
 | [**`pomo-desk`**](widgets/pomo-desk/) | `pomo-desk-windows-x86_64.exe` | `pomo-desk-linux-qt-x86_64.tar.gz` | `pomo-desk-wayland.tar.gz` |
+| [**`sholat-hud`**](widgets/sholat-hud/) | `sholat-hud-windows-x86_64.exe` | `sholat-hud-linux-qt-x86_64.tar.gz` | `sholat-hud-wayland.tar.gz` |
 
 > **macOS:** Not officially supported/tested yet.
 
@@ -30,6 +31,7 @@ Each widget ships with its own separate package for every supported OS on the [*
 - **`antigravity-terminal`** — Standalone single-card mini-terminal with a living **Zero-G Antigravity character** (`FLOAT` / `THINK` / `BOOST` / `DRIFT`), orbiting mini-agent orbs, real sysinfo, and live `agy --version` detection. Supports **EN / ID**.
 - **`claude-terminal`** — Standalone single-card mini-terminal with the pixel-art **`Clawd`** mascot (`WALK` / `THINK` / `WAVE` / `SLEEP`), real sysinfo, live `claude --version` detection, header drag, and lock toggle. Supports **EN / ID**.
 - **`pomo-desk`** — 100% offline Pomodoro timer (`25 / 5 / 15`) with a **growing pixel-art plant** (`Seed` → `Sprout` → `Sapling` → `Bud` → `Bloom`), daily session counter, vector controls, header drag, and lock toggle. Supports **EN / ID**.
+- **`sholat-hud`** — Daily prayer schedule, Hijri date & live countdown with **automatic nearest-location detection** (`ipwho.is` → Aladhan API, auto Kemenag RI `method=20` for Indonesia), daily offline cache, reminders, header drag, and lock toggle. Supports **EN / ID**.
 
 ### Velvet Bento — Live Preview
 
@@ -53,6 +55,12 @@ Each widget ships with its own separate package for every supported OS on the [*
 
 <p align="center">
   <img src="assets/pomo-desk-demo.gif" alt="Pomo Desk animated demo showing plant growing from Seed to Bloom" width="520" />
+</p>
+
+### Sholat HUD — Live Preview
+
+<p align="center">
+  <img src="assets/sholat-hud-demo.gif" alt="Sholat HUD animated demo showing prayer countdown and active tile" width="560" />
 </p>
 
 > *Clawd* and the *Antigravity* Zero-G spirit are unofficial community widgets inspired by Claude Code and Google Antigravity.
@@ -147,6 +155,7 @@ bindsym $mod+Shift+h exec /path/to/wayland-widgets/widgets/velvet-bento/toggle.s
    - `antigravity-terminal-windows-x86_64.exe`
    - `claude-terminal-windows-x86_64.exe`
    - `pomo-desk-windows-x86_64.exe`
+   - `sholat-hud-windows-x86_64.exe`
 3. Double-click the `.exe` to launch.
 
 > **SmartScreen Notice:** Because the `.exe` files are built automatically via GitHub Actions without a paid code-signing certificate, Windows may show *"Windows protected your PC"*. Click **More info → Run anyway** if downloaded directly from this repository's Releases page.
@@ -166,7 +175,7 @@ bindsym $mod+Shift+h exec /path/to/wayland-widgets/widgets/velvet-bento/toggle.s
    python platforms\qt\claude_qt.py
    ```
 
-#### Option C — Build All 4 `.exe` Files Locally
+#### Option C — Build All 5 `.exe` Files Locally
 ```bat
 cd platforms\qt
 build_windows.bat
@@ -206,6 +215,7 @@ GNOME (Mutter) and pure X11 sessions do not implement `wlr-layer-shell`, so use 
    - `antigravity-terminal-linux-qt-x86_64.tar.gz`
    - `claude-terminal-linux-qt-x86_64.tar.gz`
    - `pomo-desk-linux-qt-x86_64.tar.gz`
+   - `sholat-hud-linux-qt-x86_64.tar.gz`
 2. Extract and run (example for `claude-terminal`):
    ```bash
    tar -xzf claude-terminal-linux-qt-x86_64.tar.gz
@@ -272,7 +282,7 @@ Terminal=false
 ## Build & Release (GitHub Actions)
 
 - [`.github/workflows/ci.yml`](.github/workflows/ci.yml) — validates Python syntax, JSON configs, shell scripts, and workflow YAML on push/PR.
-- [`.github/workflows/build-release.yml`](.github/workflows/build-release.yml) — matrix-builds **all 12 per-widget OS packages** (4 widgets × Windows `.exe`, Linux Qt `tar.gz`, Wayland `tar.gz`), generates `SHA256SUMS.txt`, and publishes automatically on tag `v*`:
+- [`.github/workflows/build-release.yml`](.github/workflows/build-release.yml) — matrix-builds **all 15 per-widget OS packages** (5 widgets × Windows `.exe`, Linux Qt `tar.gz`, Wayland `tar.gz`), generates `SHA256SUMS.txt`, and publishes automatically on tag `v*`:
 
 ```bash
 git tag v1.0.0

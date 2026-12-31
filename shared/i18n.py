@@ -151,3 +151,46 @@ POMO_I18N = {
         "notify_break_done": "Istirahat selesai! Siap lanjut fokus.",
     },
 }
+
+SHOLAT_I18N = {
+    "en": {
+        "title": "sholat-hud",
+        "next_prayer": "NEXT PRAYER",
+        "loading": "Detecting location & schedule...",
+        "offline": "Offline — unable to fetch prayer times",
+        "cache_tag": "cache",
+        "sunrise": "Sunrise",
+        "auto_loc": "Auto",
+        "prayers": {
+            "Fajr": "Fajr",
+            "Dhuhr": "Dhuhr",
+            "Asr": "Asr",
+            "Maghrib": "Maghrib",
+            "Isha": "Isha",
+        },
+        "notify_before": "{name} prayer in {mins} min ({time})",
+        "notify_now": "It is time for {name} prayer ({time})",
+        "lock_tip": "Lock position",
+        "unlock_tip": "Unlock to drag header",
+    },
+    "id": {
+        "title": "sholat-hud",
+        "next_prayer": "SHOLAT BERIKUTNYA",
+        "loading": "Mendeteksi lokasi & jadwal...",
+        "offline": "Offline — gagal memuat jadwal sholat",
+        "cache_tag": "cache",
+        "sunrise": "Syuruq",
+        "auto_loc": "Otomatis",
+        "prayers": {
+            "Fajr": "Subuh",
+            "Dhuhr": "Dzuhur",
+            "Asr": "Ashar",
+            "Maghrib": "Maghrib",
+            "Isha": "Isya",
+        },
+        "notify_before": "Waktu {name} {mins} menit lagi ({time})",
+        "notify_now": "Telah masuk waktu sholat {name} ({time})",
+        "lock_tip": "Kunci posisi",
+        "unlock_tip": "Buka kunci untuk geser header",
+    },
+}

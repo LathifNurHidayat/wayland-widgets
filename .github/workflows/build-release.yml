@@ -25,6 +25,8 @@ jobs:
             entry: platforms/qt/claude_qt.py
           - widget: pomo-desk
             entry: platforms/qt/pomo_desk_qt.py
+          - widget: sholat-hud
+            entry: platforms/qt/sholat_hud_qt.py
     steps:
       - uses: actions/checkout@v4
 
@@ -63,6 +65,8 @@ jobs:
             entry: platforms/qt/claude_qt.py
           - widget: pomo-desk
             entry: platforms/qt/pomo_desk_qt.py
+          - widget: sholat-hud
+            entry: platforms/qt/sholat_hud_qt.py
     steps:
       - uses: actions/checkout@v4
 
@@ -101,7 +105,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        widget: [velvet-bento, antigravity-terminal, claude-terminal, pomo-desk]
+        widget: [velvet-bento, antigravity-terminal, claude-terminal, pomo-desk, sholat-hud]
     steps:
       - uses: actions/checkout@v4
 
@@ -127,7 +131,7 @@ jobs:
     needs: [build-windows, build-linux-qt, package-wayland]
     if: startsWith(github.ref, 'refs/tags/v')
     steps:
-      - name: Download all 12 per-widget OS artifacts
+      - name: Download all 15 per-widget OS artifacts
         uses: actions/download-artifact@v4
         with:
           path: release-assets

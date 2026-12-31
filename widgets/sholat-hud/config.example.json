@@ -1,0 +1,19 @@
+{
+  "language": "en",
+  "city": "",
+  "country": "",
+  "latitude": null,
+  "longitude": null,
+  "method": "auto",
+  "notify": true,
+  "notify_before_minutes": 5,
+  "notify_sound": false,
+  "anchor": "bottom-right",
+  "margin_bottom": 42,
+  "margin_right": 42,
+  "margin_left": 42,
+  "margin_top": 42,
+  "width": 560,
+  "opacity": 0.42,
+  "locked": false
+}

@@ -21,6 +21,7 @@ Setiap widget memiliki file rilis **terpisah** untuk tiap OS di halaman [**Relea
 | [**`antigravity-terminal`**](widgets/antigravity-terminal/) | `antigravity-terminal-windows-x86_64.exe` | `antigravity-terminal-linux-qt-x86_64.tar.gz` | `antigravity-terminal-wayland.tar.gz` |
 | [**`claude-terminal`**](widgets/claude-terminal/) | `claude-terminal-windows-x86_64.exe` | `claude-terminal-linux-qt-x86_64.tar.gz` | `claude-terminal-wayland.tar.gz` |
 | [**`pomo-desk`**](widgets/pomo-desk/) | `pomo-desk-windows-x86_64.exe` | `pomo-desk-linux-qt-x86_64.tar.gz` | `pomo-desk-wayland.tar.gz` |
+| [**`sholat-hud`**](widgets/sholat-hud/) | `sholat-hud-windows-x86_64.exe` | `sholat-hud-linux-qt-x86_64.tar.gz` | `sholat-hud-wayland.tar.gz` |
 
 > **macOS:** Belum diuji / didukung resmi.
 
@@ -30,6 +31,7 @@ Setiap widget memiliki file rilis **terpisah** untuk tiap OS di halaman [**Relea
 - **`antigravity-terminal`** — Widget mini-terminal standalone (1 kartu) dengan **karakter Zero-G Antigravity hidup** (`FLOAT` / `THINK` / `BOOST` / `DRIFT`), 3 orb agen mengorbit, info sistem asli, dan deteksi versi `agy` CLI. Mendukung **EN / ID**.
 - **`claude-terminal`** — Widget mini-terminal standalone (1 kartu) dengan maskot pixel-art **`Clawd`** (`WALK` / `THINK` / `WAVE` / `SLEEP`), info sistem asli, deteksi versi `claude` CLI, drag header, dan tombol gembok. Mendukung **EN / ID**.
 - **`pomo-desk`** — Timer Pomodoro `25 / 5 / 15` (100% offline) dengan **tanaman pixel-art yang tumbuh** (`Biji` → `Tunas` → `Daun` → `Kuncup` → `Mekar`), counter sesi harian, kontrol vektor, drag header, dan tombol gembok. Mendukung **EN / ID**.
+- **`sholat-hud`** — Jadwal sholat harian, tanggal Hijriah & countdown dengan **deteksi lokasi terdekat otomatis** (`ipwho.is` → Aladhan API, otomatis `method=20` Kemenag RI untuk Indonesia), cache offline harian, pengingat adzan, drag header, dan tombol gembok. Mendukung **EN / ID**.
 
 ### Velvet Bento — Preview Animasi
 
@@ -53,6 +55,12 @@ Setiap widget memiliki file rilis **terpisah** untuk tiap OS di halaman [**Relea
 
 <p align="center">
   <img src="assets/pomo-desk-demo.gif" alt="Demo animasi Pomo Desk menampilkan tanaman tumbuh dari Biji sampai Mekar" width="520" />
+</p>
+
+### Sholat HUD — Preview Animasi
+
+<p align="center">
+  <img src="assets/sholat-hud-demo.gif" alt="Demo animasi Sholat HUD menampilkan countdown dan sorotan waktu sholat" width="560" />
 </p>
 
 > *Clawd* dan karakter Zero-G *Antigravity* adalah widget komunitas tidak resmi yang terinspirasi dari Claude Code dan Google Antigravity.
@@ -147,6 +155,7 @@ bindsym $mod+Shift+h exec /path/to/wayland-widgets/widgets/velvet-bento/toggle.s
    - `antigravity-terminal-windows-x86_64.exe`
    - `claude-terminal-windows-x86_64.exe`
    - `pomo-desk-windows-x86_64.exe`
+   - `sholat-hud-windows-x86_64.exe`
 3. Klik dua kali file `.exe` untuk langsung menjalankan.
 
 > **Catatan Windows SmartScreen:** Karena file `.exe` di-build otomatis lewat GitHub Actions tanpa sertifikat *code-signing* berbayar, Windows mungkin menampilkan *"Windows protected your PC"*. Klik **More info → Run anyway** selama diunduh langsung dari halaman Releases repo ini.
@@ -166,7 +175,7 @@ bindsym $mod+Shift+h exec /path/to/wayland-widgets/widgets/velvet-bento/toggle.s
    python platforms\qt\claude_qt.py
    ```
 
-#### Cara C — Build Keempat `.exe` Sendiri secara Lokal
+#### Cara C — Build Kelima `.exe` Sendiri secara Lokal
 ```bat
 cd platforms\qt
 build_windows.bat
@@ -206,6 +215,7 @@ GNOME (Mutter) dan sesi X11 murni tidak mendukung `wlr-layer-shell`, jadi gunaka
    - `antigravity-terminal-linux-qt-x86_64.tar.gz`
    - `claude-terminal-linux-qt-x86_64.tar.gz`
    - `pomo-desk-linux-qt-x86_64.tar.gz`
+   - `sholat-hud-linux-qt-x86_64.tar.gz`
 2. Ekstrak dan jalankan (contoh `claude-terminal`):
    ```bash
    tar -xzf claude-terminal-linux-qt-x86_64.tar.gz
@@ -272,7 +282,7 @@ Terminal=false
 ## Build & Rilis Otomatis (GitHub Actions)
 
 - [`.github/workflows/ci.yml`](.github/workflows/ci.yml) — validasi otomatis sintaks Python, JSON config, skrip shell, dan YAML workflow pada push/PR.
-- [`.github/workflows/build-release.yml`](.github/workflows/build-release.yml) — matrix build untuk **12 paket terpisah** (4 widget × Windows `.exe`, Linux Qt `tar.gz`, Wayland `tar.gz`), menghasilkan `SHA256SUMS.txt`, dan auto-publish ke halaman **Releases** saat mendorong tag `v*`:
+- [`.github/workflows/build-release.yml`](.github/workflows/build-release.yml) — matrix build untuk **15 paket terpisah** (5 widget × Windows `.exe`, Linux Qt `tar.gz`, Wayland `tar.gz`), menghasilkan `SHA256SUMS.txt`, dan auto-publish ke halaman **Releases** saat mendorong tag `v*`:
 
 ```bash
 git tag v1.0.0
