@@ -19,15 +19,24 @@ jobs:
       - name: Install dependencies
         run: pip install -r platforms/qt/requirements.txt pyinstaller
 
-      - name: Build single-file executable
+      - name: Build antigravity-terminal.exe
         run: >
           pyinstaller --noconsole --onefile
           --name antigravity-terminal
           --paths .
           platforms/qt/antigravity_qt.py
 
-      - name: Upload artifact
+      - name: Build claude-terminal.exe
+        run: >
+          pyinstaller --noconsole --onefile
+          --name claude-terminal
+          --paths .
+          platforms/qt/claude_qt.py
+
+      - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: antigravity-terminal-windows
-          path: dist/antigravity-terminal.exe
+          name: windows-widgets-exe
+          path: |
+            dist/antigravity-terminal.exe
+            dist/claude-terminal.exe

@@ -1,0 +1,13 @@
+{
+  "language": "en",
+  "anchor": "bottom-left",
+  "margin_top": 42,
+  "margin_bottom": 42,
+  "margin_left": 42,
+  "margin_right": 42,
+  "width": 648,
+  "opacity": 0.42,
+  "fps_ms": 220,
+  "show_sysinfo": true,
+  "locked": false
+}

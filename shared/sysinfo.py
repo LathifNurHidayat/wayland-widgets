@@ -70,6 +70,41 @@ def get_agy_version(missing_label="Not installed"):
     return missing_label
 
 
+def get_claude_version(missing_label="Not installed"):
+    ver = _cmd_first_line(["claude", "--version"])
+    if ver:
+        return ver
+    return missing_label
+
+
+def get_power_label(not_charging_label="AC · Not charging"):
+    if os.name == "nt":
+        return "AC"
+    ps_dir = Path("/sys/class/power_supply")
+    if not ps_dir.exists():
+        return "AC"
+    bat_dir = None
+    for entry in sorted(ps_dir.glob("BAT*")):
+        if (entry / "status").exists():
+            bat_dir = entry
+            break
+    if bat_dir is None:
+        return "AC"
+    status = (bat_dir / "status").read_text(encoding="utf-8").strip()
+    watts = None
+    if (bat_dir / "power_now").exists():
+        watts = int((bat_dir / "power_now").read_text(encoding="utf-8").strip()) / 1_000_000
+    elif (bat_dir / "current_now").exists() and (bat_dir / "voltage_now").exists():
+        cur = int((bat_dir / "current_now").read_text(encoding="utf-8").strip())
+        vol = int((bat_dir / "voltage_now").read_text(encoding="utf-8").strip())
+        watts = (cur * vol) / 1_000_000_000_000
+    if watts is not None and watts > 0.1:
+        return f"{status} · {watts:.1f}W"
+    if status == "Not charging":
+        return not_charging_label
+    return status
+
+
 def get_network_info(offline_label="Offline"):
     ssid = None
     if os.name == "nt":
