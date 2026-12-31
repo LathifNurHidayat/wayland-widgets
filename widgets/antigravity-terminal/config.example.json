@@ -8,5 +8,6 @@
   "width": 648,
   "opacity": 0.42,
   "fps_ms": 95,
-  "show_sysinfo": true
+  "show_sysinfo": true,
+  "locked": false
 }

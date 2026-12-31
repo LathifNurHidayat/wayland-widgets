@@ -13,5 +13,6 @@
   "show_weather": true,
   "show_calendar": true,
   "show_media": true,
-  "show_clawd": true
+  "show_clawd": true,
+  "locked": false
 }

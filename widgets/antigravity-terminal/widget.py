@@ -33,12 +33,15 @@ DEFAULT_CONFIG = {
     "opacity": 0.42,
     "fps_ms": 95,
     "show_sysinfo": True,
+    "locked": False,
 }
 
 I18N = {
     "en": {
         "title": "antigravity — agy",
         "hint": "click: next mode",
+        "lock_tip": "Lock position",
+        "unlock_tip": "Unlock to drag header",
         "think_words": ["Thinking...", "Orchestrating...", "Planning...", "Verifying..."],
         "boost_word": "lift off!",
         "offline": "Offline",
@@ -47,6 +50,8 @@ I18N = {
     "id": {
         "title": "antigravity — agy",
         "hint": "klik: ganti mode",
+        "lock_tip": "Kunci posisi",
+        "unlock_tip": "Buka kunci untuk geser header",
         "think_words": ["Thinking...", "Orchestrating...", "Planning...", "Verifying..."],
         "boost_word": "meluncur!",
         "offline": "Offline",
@@ -65,7 +70,13 @@ def load_config():
         cfg["language"] = "en"
     cfg["opacity"] = max(0.05, min(1.0, float(cfg["opacity"])))
     cfg["fps_ms"] = max(40, min(500, int(cfg["fps_ms"])))
+    cfg["locked"] = bool(cfg.get("locked", False))
     return cfg
+
+
+def save_config(cfg):
+    CONFIG_PATH.parent.mkdir(parents=True, exist_ok=True)
+    CONFIG_PATH.write_text(json.dumps(cfg, indent=2) + "\n", encoding="utf-8")
 
 
 def build_css(opacity):
@@ -113,6 +124,22 @@ window {{
     border-radius: 999px;
     padding: 1px 8px;
     letter-spacing: 0.6px;
+}}
+
+.ag-lock-btn {{
+    background: transparent;
+    background-image: none;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    min-width: 22px;
+    min-height: 20px;
+    padding: 2px;
+    box-shadow: none;
+}}
+
+.ag-lock-btn:hover {{
+    background-color: rgba(56, 189, 248, 0.14);
+    border-color: rgba(56, 189, 248, 0.32);
 }}
 """.encode("utf-8")
 
@@ -652,10 +679,54 @@ class AntigravityCanvas(Gtk.DrawingArea):
         ctx.show_text(hint)
 
 
+class LockIcon(Gtk.DrawingArea):
+    """Crisp vector padlock icon (no font-glyph dependency on any distro)."""
+
+    def __init__(self, locked=False, size=14):
+        super().__init__()
+        self.locked = locked
+        self.set_size_request(size, size)
+        self.connect("draw", self._on_draw)
+
+    def set_locked(self, locked):
+        self.locked = locked
+        self.queue_draw()
+
+    def _on_draw(self, _widget, ctx):
+        col = (56 / 255, 189 / 255, 248 / 255, 0.96) if self.locked else (148 / 255, 163 / 255, 204 / 255, 0.78)
+        ctx.set_source_rgba(*col)
+        ctx.set_line_width(1.4)
+        ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        # Shackle
+        ctx.new_path()
+        if self.locked:
+            ctx.arc(7, 5.2, 2.7, math.pi, 0)
+            ctx.line_to(9.7, 7.2)
+            ctx.move_to(4.3, 5.2)
+            ctx.line_to(4.3, 7.2)
+        else:
+            ctx.arc(7, 4.4, 2.7, math.pi, 0)
+            ctx.move_to(4.3, 4.4)
+            ctx.line_to(4.3, 7.2)
+        ctx.stroke()
+        # Body
+        round_rect_path(ctx, 3.0, 6.8, 8.0, 5.8, 1.5)
+        if self.locked:
+            ctx.fill()
+        else:
+            ctx.stroke()
+
+
 class AntigravityTerminalWidget(Gtk.Window):
     def __init__(self, cfg, demo=False):
         super().__init__(type=Gtk.WindowType.TOPLEVEL)
-        tr = I18N[cfg["language"]]
+        self.cfg = cfg
+        self.tr = I18N[cfg["language"]]
+        self._dragging = False
+        self._grab_x = 0.0
+        self._grab_y = 0.0
+        self._margin_left = int(cfg["margin_left"])
+        self._margin_top = int(cfg["margin_top"])
 
         visual = self.get_screen().get_rgba_visual()
         if visual is not None:
@@ -687,6 +758,20 @@ class AntigravityTerminalWidget(Gtk.Window):
         card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
         card.get_style_context().add_class("ag-card")
 
+        # Draggable header bar wrapped in EventBox
+        hdr_event = Gtk.EventBox()
+        hdr_event.set_visible_window(False)
+        hdr_event.add_events(
+            Gdk.EventMask.BUTTON_PRESS_MASK
+            | Gdk.EventMask.BUTTON_RELEASE_MASK
+            | Gdk.EventMask.POINTER_MOTION_MASK
+        )
+        hdr_event.connect("button-press-event", self._on_hdr_press)
+        hdr_event.connect("motion-notify-event", self._on_hdr_motion)
+        hdr_event.connect("button-release-event", self._on_hdr_release)
+        hdr_event.connect("realize", lambda w: self._update_cursor(w))
+        self._hdr_event = hdr_event
+
         hdr = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
         hdr.get_style_context().add_class("ag-header")
 
@@ -697,17 +782,28 @@ class AntigravityTerminalWidget(Gtk.Window):
             dot.set_valign(Gtk.Align.CENTER)
             hdr.pack_start(dot, False, False, 0)
 
-        title = Gtk.Label(label=tr["title"])
+        title = Gtk.Label(label=self.tr["title"])
         title.get_style_context().add_class("ag-title")
         title.set_margin_start(8)
         hdr.pack_start(title, False, False, 0)
 
         self.badge = Gtk.Label(label="FLOAT")
         self.badge.get_style_context().add_class("ag-badge")
+
+        self.lock_icon = LockIcon(locked=cfg["locked"], size=14)
+        self.lock_btn = Gtk.Button()
+        self.lock_btn.get_style_context().add_class("ag-lock-btn")
+        self.lock_btn.set_focus_on_click(False)
+        self.lock_btn.add(self.lock_icon)
+        self.lock_btn.set_tooltip_text(self.tr["unlock_tip"] if cfg["locked"] else self.tr["lock_tip"])
+        self.lock_btn.connect("clicked", self._on_toggle_lock)
+
         hdr.pack_end(self.badge, False, False, 0)
+        hdr.pack_end(self.lock_btn, False, False, 2)
+        hdr_event.add(hdr)
 
         canvas = AntigravityCanvas(
-            tr=tr,
+            tr=self.tr,
             fps_ms=cfg["fps_ms"],
             show_sysinfo=cfg["show_sysinfo"],
             demo=demo,
@@ -715,9 +811,89 @@ class AntigravityTerminalWidget(Gtk.Window):
             on_mode_change=lambda m: self.badge.set_text(m),
         )
 
-        card.pack_start(hdr, False, False, 0)
+        card.pack_start(hdr_event, False, False, 0)
         card.pack_start(canvas, False, False, 0)
         self.add(card)
+
+    def _update_cursor(self, widget):
+        gdk_win = widget.get_window()
+        if gdk_win is None:
+            return
+        name = "default" if self.cfg["locked"] else "grab"
+        gdk_win.set_cursor(Gdk.Cursor.new_from_name(widget.get_display(), name))
+
+    def _on_toggle_lock(self, _btn):
+        self.cfg["locked"] = not self.cfg["locked"]
+        self.lock_icon.set_locked(self.cfg["locked"])
+        self.lock_btn.set_tooltip_text(self.tr["unlock_tip"] if self.cfg["locked"] else self.tr["lock_tip"])
+        self._update_cursor(self._hdr_event)
+        save_config(self.cfg)
+
+    def _switch_to_top_left_anchor(self):
+        """Convert current anchor into exact TOP+LEFT margins before live dragging."""
+        display = self.get_display()
+        gdk_win = self.get_window()
+        mon = display.get_monitor_at_window(gdk_win) if gdk_win else display.get_monitor(0)
+        geo = mon.get_geometry()
+        alloc = self.get_allocation()
+        anchor = self.cfg["anchor"]
+
+        cur_x = int(self.cfg["margin_left"]) if "left" in anchor else max(0, geo.width - alloc.width - int(self.cfg["margin_right"]))
+        cur_y = int(self.cfg["margin_top"]) if "top" in anchor else max(0, geo.height - alloc.height - int(self.cfg["margin_bottom"]))
+
+        self._margin_left = cur_x
+        self._margin_top = cur_y
+        self.cfg["anchor"] = "top-left"
+        GtkLayerShell.set_anchor(self, GtkLayerShell.Edge.TOP, True)
+        GtkLayerShell.set_anchor(self, GtkLayerShell.Edge.LEFT, True)
+        GtkLayerShell.set_anchor(self, GtkLayerShell.Edge.BOTTOM, False)
+        GtkLayerShell.set_anchor(self, GtkLayerShell.Edge.RIGHT, False)
+        GtkLayerShell.set_margin(self, GtkLayerShell.Edge.BOTTOM, 0)
+        GtkLayerShell.set_margin(self, GtkLayerShell.Edge.RIGHT, 0)
+        GtkLayerShell.set_margin(self, GtkLayerShell.Edge.LEFT, cur_x)
+        GtkLayerShell.set_margin(self, GtkLayerShell.Edge.TOP, cur_y)
+
+    def _on_hdr_press(self, _widget, event):
+        if event.button != 1 or self.cfg["locked"]:
+            return False
+        self._switch_to_top_left_anchor()
+        self._dragging = True
+        self._grab_x = event.x
+        self._grab_y = event.y
+        gdk_win = self._hdr_event.get_window()
+        if gdk_win:
+            gdk_win.set_cursor(Gdk.Cursor.new_from_name(self._hdr_event.get_display(), "grabbing"))
+        return True
+
+    def _on_hdr_motion(self, _widget, event):
+        if not self._dragging:
+            return False
+        display = self.get_display()
+        gdk_win = self.get_window()
+        mon = display.get_monitor_at_window(gdk_win) if gdk_win else display.get_monitor(0)
+        geo = mon.get_geometry()
+        alloc = self.get_allocation()
+
+        new_x = max(0, min(max(0, geo.width - alloc.width), round(self._margin_left + (event.x - self._grab_x))))
+        new_y = max(0, min(max(0, geo.height - alloc.height), round(self._margin_top + (event.y - self._grab_y))))
+        if new_x != self._margin_left or new_y != self._margin_top:
+            self._margin_left = new_x
+            self._margin_top = new_y
+            GtkLayerShell.set_margin(self, GtkLayerShell.Edge.LEFT, new_x)
+            GtkLayerShell.set_margin(self, GtkLayerShell.Edge.TOP, new_y)
+        return True
+
+    def _on_hdr_release(self, _widget, _event):
+        if not self._dragging:
+            return False
+        self._dragging = False
+        self.cfg["margin_left"] = int(self._margin_left)
+        self.cfg["margin_top"] = int(self._margin_top)
+        self.cfg["margin_bottom"] = 0
+        self.cfg["margin_right"] = 0
+        save_config(self.cfg)
+        self._update_cursor(self._hdr_event)
+        return True
 
 
 def main():
