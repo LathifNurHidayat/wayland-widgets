@@ -1,6 +1,6 @@
 # Cross-Platform Edition (`PySide6`) — Windows 10/11 & Linux X11 / GNOME
 
-Runs **all 3 widgets** natively on **Windows 10/11** and **Linux X11 / GNOME / KDE / XFCE** with:
+Runs **all 4 widgets** natively on **Windows 10/11** and **Linux X11 / GNOME / KDE / XFCE** with:
 - Frameless translucent glass window (`WindowStaysOnBottomHint`).
 - **Free cursor dragging** from the header bar + **padlock lock/unlock** button (position & lock state saved automatically to `config.json`).
 - Real system info via `psutil` + `shared.sysinfo`.
@@ -16,6 +16,7 @@ Built automatically by [`.github/workflows/build-release.yml`](../../.github/wor
 | `velvet-bento` | `velvet-bento-windows-x86_64.exe` | `velvet-bento-linux-qt-x86_64.tar.gz` | `velvet-bento-wayland.tar.gz` |
 | `antigravity-terminal` | `antigravity-terminal-windows-x86_64.exe` | `antigravity-terminal-linux-qt-x86_64.tar.gz` | `antigravity-terminal-wayland.tar.gz` |
 | `claude-terminal` | `claude-terminal-windows-x86_64.exe` | `claude-terminal-linux-qt-x86_64.tar.gz` | `claude-terminal-wayland.tar.gz` |
+| `pomo-desk` | `pomo-desk-windows-x86_64.exe` | `pomo-desk-linux-qt-x86_64.tar.gz` | `pomo-desk-wayland.tar.gz` |
 
 ## Run from Source
 
@@ -31,6 +32,9 @@ python platforms/qt/antigravity_qt.py
 # Claude Terminal
 python platforms/qt/claude_qt.py
 
+# Pomo Desk
+python platforms/qt/pomo_desk_qt.py
+
 # Demo mode & language override
 python platforms/qt/velvet_bento_qt.py --demo --lang id
 ```
@@ -40,10 +44,10 @@ python platforms/qt/velvet_bento_qt.py --demo --lang id
 - **Windows:** `%APPDATA%\<widget>\config.json`
 - **Linux:** `~/.config/<widget>/config.json`
 
-## Build All 3 Windows `.exe` Files Locally
+## Build All 4 Windows `.exe` Files Locally
 
 ```bat
 cd platforms\qt
 build_windows.bat
 ```
-Output files: `dist\velvet-bento-windows-x86_64.exe`, `dist\antigravity-terminal-windows-x86_64.exe`, `dist\claude-terminal-windows-x86_64.exe`.
+Output files: `dist\velvet-bento-windows-x86_64.exe`, `dist\antigravity-terminal-windows-x86_64.exe`, `dist\claude-terminal-windows-x86_64.exe`, `dist\pomo-desk-windows-x86_64.exe`.

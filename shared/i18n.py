@@ -116,3 +116,38 @@ VELVET_BENTO_I18N = {
         "disk_free": "Bebas",
     },
 }
+
+POMO_I18N = {
+    "en": {
+        "title": "pomo-desk — focus",
+        "phase_focus": "FOCUS",
+        "phase_short": "SHORT BREAK",
+        "phase_long": "LONG BREAK",
+        "btn_start": "Start",
+        "btn_pause": "Pause",
+        "btn_reset": "Reset",
+        "btn_skip": "Skip",
+        "sessions": "Sessions",
+        "stages": ["Seed", "Sprout", "Sapling", "Bud", "Bloom"],
+        "lock_tip": "Lock position",
+        "unlock_tip": "Unlock to drag header",
+        "notify_focus_done": "Focus complete! Time for a break.",
+        "notify_break_done": "Break over! Ready for the next session.",
+    },
+    "id": {
+        "title": "pomo-desk — fokus",
+        "phase_focus": "FOKUS",
+        "phase_short": "ISTIRAHAT",
+        "phase_long": "ISTIRAHAT PANJANG",
+        "btn_start": "Mulai",
+        "btn_pause": "Jeda",
+        "btn_reset": "Reset",
+        "btn_skip": "Lewati",
+        "sessions": "Sesi",
+        "stages": ["Biji", "Tunas", "Daun", "Kuncup", "Mekar"],
+        "lock_tip": "Kunci posisi",
+        "unlock_tip": "Buka kunci untuk geser header",
+        "notify_focus_done": "Sesi fokus selesai! Waktunya istirahat.",
+        "notify_break_done": "Istirahat selesai! Siap lanjut fokus.",
+    },
+}
