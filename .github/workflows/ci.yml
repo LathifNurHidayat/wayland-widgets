@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyYAML for workflow validation
+        run: pip install pyyaml
+
+      - name: Check Python syntax
+        run: python -m py_compile shared/*.py widgets/*/*.py platforms/qt/*.py
+
+      - name: Validate JSON example configs
+        run: |
+          python -c '
+          import glob, json
+          for path in sorted(glob.glob("widgets/*/config.example.json")):
+              json.load(open(path, encoding="utf-8"))
+              print("OK:", path)
+          '
+
+      - name: Check shell scripts
+        run: bash -n widgets/*/*.sh
+
+      - name: Validate workflow YAML files
+        run: |
+          python -c '
+          import glob, yaml
+          for path in sorted(glob.glob(".github/workflows/*.yml")):
+              yaml.safe_load(open(path, encoding="utf-8"))
+              print("OK:", path)
+          '

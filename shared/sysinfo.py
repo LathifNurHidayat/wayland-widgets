@@ -108,22 +108,20 @@ def get_power_label(not_charging_label="AC · Not charging"):
 def get_network_info(offline_label="Offline"):
     ssid = None
     if os.name == "nt":
-        out = _cmd_first_line(["netsh", "wlan", "show", "interfaces"])
-        if out is None:
-            try:
-                res = subprocess.run(
-                    ["netsh", "wlan", "show", "interfaces"],
-                    capture_output=True, text=True, timeout=1.5, check=False,
-                    creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
-                )
-                if res.returncode == 0:
-                    for line in res.stdout.splitlines():
-                        parts = line.split(":", 1)
-                        if len(parts) == 2 and parts[0].strip().lower() == "ssid":
-                            ssid = parts[1].strip()
-                            break
-            except (OSError, subprocess.SubprocessError):
-                pass
+        try:
+            res = subprocess.run(
+                ["netsh", "wlan", "show", "interfaces"],
+                capture_output=True, text=True, timeout=1.5, check=False,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            )
+            if res.returncode == 0:
+                for line in res.stdout.splitlines():
+                    parts = line.split(":", 1)
+                    if len(parts) == 2 and parts[0].strip().lower() == "ssid":
+                        ssid = parts[1].strip()
+                        break
+        except (OSError, subprocess.SubprocessError):
+            pass
     else:
         try:
             res = subprocess.run(

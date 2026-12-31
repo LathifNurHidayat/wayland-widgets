@@ -1,0 +1,136 @@
+name: Build & Release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Build Windows (.exe)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r platforms/qt/requirements.txt pyinstaller
+
+      - name: Build antigravity-terminal.exe
+        run: >
+          pyinstaller --noconsole --onefile
+          --name antigravity-terminal
+          --paths .
+          platforms/qt/antigravity_qt.py
+
+      - name: Build claude-terminal.exe
+        run: >
+          pyinstaller --noconsole --onefile
+          --name claude-terminal
+          --paths .
+          platforms/qt/claude_qt.py
+
+      - name: Upload Windows artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-widgets-exe
+          path: |
+            dist/antigravity-terminal.exe
+            dist/claude-terminal.exe
+
+  build-linux-qt:
+    name: Build Linux X11/GNOME (tar.gz)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r platforms/qt/requirements.txt pyinstaller
+
+      - name: Build antigravity-terminal (Linux Qt)
+        run: >
+          pyinstaller --onefile
+          --name antigravity-terminal
+          --paths .
+          platforms/qt/antigravity_qt.py
+
+      - name: Build claude-terminal (Linux Qt)
+        run: >
+          pyinstaller --onefile
+          --name claude-terminal
+          --paths .
+          platforms/qt/claude_qt.py
+
+      - name: Package Linux Qt tarball
+        run: |
+          mkdir -p pkg/wayland-widgets-linux-qt-x86_64
+          cp dist/antigravity-terminal dist/claude-terminal pkg/wayland-widgets-linux-qt-x86_64/
+          chmod +x pkg/wayland-widgets-linux-qt-x86_64/antigravity-terminal pkg/wayland-widgets-linux-qt-x86_64/claude-terminal
+          cp platforms/qt/README.md LICENSE pkg/wayland-widgets-linux-qt-x86_64/
+          mkdir -p out
+          tar -C pkg -czf out/wayland-widgets-linux-qt-x86_64.tar.gz wayland-widgets-linux-qt-x86_64
+
+      - name: Upload Linux Qt artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-qt-widgets
+          path: out/wayland-widgets-linux-qt-x86_64.tar.gz
+
+  package-wayland:
+    name: Package Wayland Source (tar.gz)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create Wayland source tarball
+        run: |
+          mkdir -p pkg/wayland-widgets-wayland out
+          cp -r widgets shared LICENSE README.md README.id.md pkg/wayland-widgets-wayland/
+          find pkg/wayland-widgets-wayland -type d -name "__pycache__" -exec rm -rf {} +
+          tar -C pkg -czf out/wayland-widgets-wayland-source.tar.gz wayland-widgets-wayland
+
+      - name: Upload Wayland source artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: wayland-source
+          path: out/wayland-widgets-wayland-source.tar.gz
+
+  release:
+    name: Publish GitHub Release
+    runs-on: ubuntu-latest
+    needs: [build-windows, build-linux-qt, package-wayland]
+    if: startsWith(github.ref, 'refs/tags/v')
+    steps:
+      - name: Download all build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Generate SHA256 checksums
+        run: |
+          cd release-assets
+          sha256sum * > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" release-assets/* \
+            --repo "$REPO" \
+            --title "wayland-widgets $TAG" \
+            --generate-notes
