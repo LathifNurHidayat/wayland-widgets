@@ -10,7 +10,8 @@ Koleksi widget desktop ringan dan portabel untuk compositor Wayland berbasis `wl
 
 | Widget | Isi & Fitur | Preview |
 | --- | --- | --- |
-| [`velvet-bento`](widgets/velvet-bento/) | Dashboard kaca transparan: **Jam & Cuaca live**, **4 ring gauge Cairo** (`CPU`/`RAM`/`DISK`/`BAT`), **Mini Kalender**, **Now Playing (MPRIS)**, dan **mini-terminal `Clawd` bergerak** (`WALK` / `THINK` / `WAVE` / `SLEEP`) + info sistem asli gaya `fastfetch`. Mendukung **EN / ID**. | Animasi di bawah |
+| [`velvet-bento`](widgets/velvet-bento/) | Dashboard kaca transparan: **Jam & Cuaca live**, **4 ring gauge Cairo** (`CPU`/`RAM`/`DISK`/`BAT`), **Mini Kalender**, **Now Playing (MPRIS)**, dan **mini-terminal `Clawd` bergerak** (`WALK` / `THINK` / `WAVE` / `SLEEP`) + info sistem asli gaya `fastfetch`. Mendukung **EN / ID**. | Di bawah |
+| [`antigravity-terminal`](widgets/antigravity-terminal/) | Widget mini-terminal standalone (1 kartu) dengan **karakter Zero-G Antigravity hidup** (`FLOAT` / `THINK` / `BOOST` / `DRIFT`), 3 orb agen mengorbit, info sistem asli, dan deteksi versi `agy` CLI. Mendukung **EN / ID**. | Di bawah |
 
 ### Velvet Bento — Preview Animasi
 
@@ -18,7 +19,13 @@ Koleksi widget desktop ringan dan portabel untuk compositor Wayland berbasis `wl
   <img src="assets/velvet-bento-demo.gif" alt="Demo animasi Velvet Bento menampilkan Clawd berjalan, berpikir, melambai, dan tidur" width="520" />
 </p>
 
-> *Clawd* adalah maskot pixel-art tidak resmi yang terinspirasi dari CLI Claude Code.
+### Antigravity Terminal — Preview Animasi
+
+<p align="center">
+  <img src="assets/antigravity-terminal-demo.gif" alt="Demo animasi Antigravity Terminal menampilkan mode FLOAT, THINK, BOOST, dan DRIFT" width="560" />
+</p>
+
+> *Clawd* dan karakter Zero-G *Antigravity* adalah widget komunitas tidak resmi yang terinspirasi dari Claude Code dan Google Antigravity.
 
 ---
 
@@ -48,6 +55,9 @@ cd wayland-widgets
 
 # Jalankan Velvet Bento (auto-detect libgtk-layer-shell.so.0 lintas distro)
 ./widgets/velvet-bento/run.sh
+
+# Atau jalankan widget standalone Antigravity Terminal
+./widgets/antigravity-terminal/run.sh
 
 # Atau coba mode demo (tanpa data asli) & pilih bahasa
 ./widgets/velvet-bento/run.sh --demo --lang id
